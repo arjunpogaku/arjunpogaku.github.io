@@ -1162,3 +1162,36 @@ footer a { color: var(--text-muted); }
 .learning p { margin: 0 0 14px; }
 .learning .learning-intro { margin-bottom: 24px; }
 .learning .course + .course { margin-top: 30px; }
+
+/* ===== Learning page: course road map ===== */
+.roadmap { padding: 8px 0 40px; }
+.roadmap-lede { color: var(--text-muted); margin: 0 0 24px; }
+.rm-stage { display: grid; gap: 24px; }
+.rm-second { grid-template-columns: 1fr 1fr; }
+.rm-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 24px; border-top: 5px solid var(--rm-color); display: flex; flex-direction: column;
+}
+.rm-foundations { --rm-color: #B0770C; }
+.rm-llm { --rm-color: #1F4FD8; }
+.rm-kg { --rm-color: #12856F; }
+.rm-step { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rm-color); font-weight: 600; }
+.rm-card h3 { font-family: var(--font-heading); font-size: 1.45rem; margin: 4px 0 4px; }
+.rm-sub { color: var(--text-muted); margin: 0 0 16px; }
+.rm-groups { display: grid; gap: 14px 22px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); flex: 1; }
+.rm-group h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 6px; color: var(--text); }
+.rm-group ul { list-style: none; margin: 0; padding: 0; }
+.rm-group li { position: relative; padding-left: 16px; margin: 0 0 5px; font-size: 0.93rem; line-height: 1.4; }
+.rm-group li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--rm-color); }
+.rm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-muted); }
+.rm-btn { background: var(--btn-bg); color: var(--btn-text); padding: 9px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.rm-btn:hover { background: var(--btn-bg-hover); color: var(--btn-text); }
+/* the fork from Foundations to the two courses */
+.rm-split { position: relative; height: 56px; }
+.rm-split::before { content: ""; position: absolute; left: 50%; top: 0; height: 28px; border-left: 2px solid var(--border); }
+.rm-split span { position: absolute; left: 25%; right: 25%; top: 28px; height: 28px; border: 2px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0; }
+@media (max-width: 760px) {
+    .rm-second { grid-template-columns: 1fr; }
+    .rm-split span { display: none; }
+    .rm-split::before { height: 56px; }
+}

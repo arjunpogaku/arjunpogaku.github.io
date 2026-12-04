@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Knowledge Graphs (password required)</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f6f2; --fg:#1d2433; --mut:#5b6474; --card:#fff; --line:#d9dce3; --acc:#12466b; --bad:#b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10151d; --fg:#e6e9ef; --mut:#9aa3b2; --card:#18202b; --line:#2b3545; --acc:#6fb3e0; --bad:#ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding:24px; }
+  main { width:100%; max-width:420px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  h1 { font-size:1.25rem; margin:0 0 4px; }
+  .sub { color:var(--mut); margin:0 0 14px; font-size:.95rem; }
+  p { color:var(--mut); margin:0 0 18px; font-size:.95rem; }
+  label { display:block; font-weight:600; font-size:.9rem; margin-bottom:6px; }
+  input { width:100%; padding:10px 12px; font:inherit; border:1px solid var(--line); border-radius:8px; background:transparent; color:inherit; }
+  button { margin-top:14px; width:100%; padding:10px; font:inherit; font-weight:600; border:0; border-radius:8px; background:var(--acc); color:#fff; cursor:pointer; }
+  button[disabled] { opacity:.6; cursor:wait; }
+  .msg { min-height:1.4em; margin-top:12px; font-size:.9rem; }
+  .bad { color:var(--bad); }
+  .links { margin-top:18px; font-size:.85rem; display:flex; justify-content:space-between; }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Knowledge Graphs</h1>
+  <div class="sub">how knowledge graphs work, how to reason over them, and how they team up with LLMs</div>
+  <p>This course is for enrolled students. Enter the course password to open it.</p>
+  <form id="f">
+    <label for="pw">Course password</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <button id="go" type="submit">Open the course</button>
+    <div id="msg" class="msg" role="status"></div>
+  </form>
+  <div class="links"><a href="/learning.html">&larr; All courses</a><a href="#" id="lock" hidden>Lock this browser</a></div>
+</main>
+<script>
+(function () {
+  var enc = new TextEncoder();
+  var BASE = location.pathname.replace(/[^/]*$/, ""); // e.g. /learn/foundations/
+  var DB = "course-keys:" + BASE;                       // each course keeps its own key
+  var msg = document.getElementById("msg"), go = document.getElementById("go"), lockLink = document.getElementById("lock");
+  var params = new URLSearchParams(location.search);
+  var next = (params.get("next") || "").replace(/^\/+/, "");
+  if (/(^|\/)\.\.(\/|$)|:/.test(next)) next = "";
+
+  function say(t, bad) { msg.textContent = t; msg.className = "msg" + (bad ? " bad" : ""); }
+  if (!("serviceWorker" in navigator) || !window.crypto || !crypto.subtle || !window.indexedDB) {
+    say("This browser cannot open the course. Please use a recent Chrome, Edge, Firefox or Safari, outside private mode.", true);
+    go.disabled = true; return;
+  }
+  function idb(mode, fn) {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("k"); };
+      r.onerror = function () { rej(r.error); };
+      r.onsuccess = function () {
+        var t = r.result.transaction("k", mode), q = fn(t.objectStore("k"));
+        t.oncomplete = function () { res(q && q.result); };
+        t.onerror = function () { rej(t.error); };
+      };
+    });
+  }
+  function forget() { return idb("readwrite", function (s) { return s.delete("keys"); }); }
+  function hex(buf) { return Array.from(new Uint8Array(buf).slice(0, 16), function (b) { return b.toString(16).padStart(2, "0"); }).join(""); }
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+
+  function deriveKeys(password, cfg) {
+    return crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]).then(function (base) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64(cfg.salt), iterations: cfg.iterations }, base, 512);
+    }).then(function (bits) {
+      bits = new Uint8Array(bits);
+      return Promise.all([
+        crypto.subtle.importKey("raw", bits.slice(0, 32), { name: "AES-GCM" }, false, ["decrypt"]),
+        crypto.subtle.importKey("raw", bits.slice(32), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+      ]);
+    }).then(function (k) { return { aes: k[0], name: k[1] }; });
+  }
+  function check(k) {
+    return crypto.subtle.sign("HMAC", k.name, enc.encode("name:__check__")).then(function (sig) {
+      return fetch("e/" + hex(sig) + ".bin", { cache: "no-cache" });
+    }).then(function (r) {
+      if (!r.ok) throw new Error("wrong");
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      buf = new Uint8Array(buf);
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12), additionalData: enc.encode("__check__") }, k.aes, buf.slice(12));
+    });
+  }
+  function ready() {
+    return navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function () { return navigator.serviceWorker.ready; })
+      .then(function (reg) { if (reg.active) reg.active.postMessage("reset"); });
+  }
+  function enter() { location.replace("c/" + next); }
+
+  if (params.has("lock")) {
+    forget().then(ready).then(function () { say("This browser is locked."); });
+  } else {
+    // Already unlocked in this browser? Go straight in, unless the saved key no longer works.
+    idb("readonly", function (s) { return s.get("keys"); }).then(function (k) {
+      if (!k) return;
+      lockLink.hidden = false;
+      return check(k).then(function () { return ready().then(enter); }, function () {
+        return forget().then(function () { lockLink.hidden = true; say("The course password has changed. Please enter the new one."); });
+      });
+    }).catch(function () {});
+  }
+
+  lockLink.addEventListener("click", function (e) {
+    e.preventDefault();
+    forget().then(ready).then(function () { lockLink.hidden = true; say("This browser is locked."); });
+  });
+
+  document.getElementById("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    go.disabled = true; say("Checking…");
+    var pw = document.getElementById("pw").value;
+    fetch("config.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+      .then(function (cfg) { return deriveKeys(pw, cfg); })
+      .then(function (k) { return check(k).then(function () { return k; }, function () { throw new Error("wrong"); }); })
+      .then(function (k) { return idb("readwrite", function (s) { return s.put(k, "keys"); }); })
+      .then(ready)
+      .then(function () { say("Opening the course…"); enter(); })
+      .catch(function (err) {
+        go.disabled = false;
+        say(err && err.message === "wrong" ? "That password is not right." : "Something went wrong: " + err, true);
+      });
+  });
+})();
+</script>
+</body>
+</html>

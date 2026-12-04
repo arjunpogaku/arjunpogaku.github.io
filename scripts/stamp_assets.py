@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # CDN, Google Fonts) are versioned by their own URLs and are left alone.
 ASSETS = ("style.css", "script.js")
 
-HTML_FILES = ("index.html", "publications.html", "research.html")
+HTML_FILES = ("index.html", "publications.html", "research.html", "learning.html")
 
 HASH_LENGTH = 10
 
