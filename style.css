@@ -1158,5 +1158,5 @@ footer a { color: var(--text-muted); }
     .pub-card { grid-column: 1; }
 }
 
-.teaching h3 { margin: 0 0 8px; font-size: 1.05rem; }
-.teaching p { margin: 0 0 14px; }
+.learning h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.learning p { margin: 0 0 14px; }
