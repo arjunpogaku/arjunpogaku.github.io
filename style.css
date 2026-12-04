@@ -1160,3 +1160,5 @@ footer a { color: var(--text-muted); }
 
 .learning h3 { margin: 0 0 8px; font-size: 1.05rem; }
 .learning p { margin: 0 0 14px; }
+.learning .learning-intro { margin-bottom: 24px; }
+.learning .course + .course { margin-top: 30px; }
