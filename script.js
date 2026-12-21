@@ -78,14 +78,15 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
     const byName = {};
 
     HUBS.forEach(([name, fx, fy, count]) => {
-        const hub = { name, fx, fy, ox: 0, oy: 0, hub: true, r: 6.5, phase: rand() * 6.28 };
+        const hub = { name, fx, fy, ox: 0, oy: 0, hub: true, r: 6.5, phase: rand() * 6.28, bx: 0, by: 0 };
+        hub.base = hub;
         byName[name] = hub;
         nodes.push(hub);
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * 6.28 + rand() * 0.9;
             const dist = 40 + rand() * 36;
             const sat = {
-                fx, fy, ox: Math.cos(angle) * dist, oy: Math.sin(angle) * dist,
+                base: hub, ox: Math.cos(angle) * dist, oy: Math.sin(angle) * dist,
                 hub: false, r: 2.2 + rand() * 1.6, phase: rand() * 6.28
             };
             nodes.push(sat);
@@ -104,8 +105,62 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
     let dragging = null;
     const pointer = { x: -9999, y: -9999 };
 
+    // Keep-out boxes: the hero text and the query panel, in canvas
+    // coordinates. Hubs are placed outside them, labels are not drawn on
+    // them, and the graph is faded under the text so it never competes
+    // with the words.
+    const TEXT_EL = host.querySelector('.hero > div:first-child');
+    const PANEL_EL = host.querySelector('.ask');
+    const HUB_PAD = 34, LABEL_PAD = 6, EDGE_MARGIN = 44;
+    let zones = [], textZone = null;
+
+    function boxOf(el, origin) {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { l: r.left - origin.left, t: r.top - origin.top, r: r.right - origin.left, b: r.bottom - origin.top };
+    }
+
+    function inBox(x, y, z, pad) {
+        return x > z.l - pad && x < z.r + pad && y > z.t - pad && y < z.b + pad;
+    }
+
+    function hitsZone(x, y, pad) {
+        return zones.some(z => inBox(x, y, z, pad));
+    }
+
+    // Moves a point out of any keep-out box to the nearest side that is
+    // still on screen and clear of the other box.
+    function clear(x, y) {
+        const z = zones.find(b => inBox(x, y, b, HUB_PAD));
+        if (!z) return { x, y };
+        const options = [
+            { x: z.l - HUB_PAD, y }, { x: z.r + HUB_PAD, y },
+            { x, y: z.t - HUB_PAD }, { x, y: z.b + HUB_PAD }
+        ].filter(p => p.x > EDGE_MARGIN && p.x < w - EDGE_MARGIN && p.y > EDGE_MARGIN && p.y < h - EDGE_MARGIN
+            && !hitsZone(p.x, p.y, HUB_PAD - 1));
+        if (!options.length) return { x, y };
+        options.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y));
+        return options[0];
+    }
+
+    function measure() {
+        const origin = canvas.getBoundingClientRect();
+        textZone = boxOf(TEXT_EL, origin);
+        zones = [textZone, boxOf(PANEL_EL, origin)].filter(Boolean);
+        // Side by side (wide screens) there is room around the content, so
+        // hubs move clear of it. Stacked, the content fills the band and the
+        // graph simply sits faded behind it.
+        const sideBySide = w > 900;
+        nodes.forEach(n => {
+            if (!n.hub) return;
+            const p = sideBySide ? clear(n.fx * w, n.fy * h) : { x: n.fx * w, y: n.fy * h };
+            n.bx = p.x;
+            n.by = p.y;
+        });
+    }
+
     function anchor(n) {
-        return { x: n.fx * w + n.ox * scale, y: n.fy * h + n.oy * scale };
+        return { x: n.base.bx + n.ox * scale, y: n.base.by + n.oy * scale };
     }
 
     function resize() {
@@ -117,10 +172,18 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        measure();
         nodes.forEach(n => {
             const p = anchor(n);
             if (n.x === undefined) { n.x = p.x; n.y = p.y; n.vx = 0; n.vy = 0; }
         });
+    }
+
+    // A label is drawn only if its whole box stays clear of the content.
+    function labelFits(text, x, y, size) {
+        const half = ctx.measureText(text).width / 2;
+        return !zones.some(z => x + half > z.l - LABEL_PAD && x - half < z.r + LABEL_PAD
+            && y > z.t - LABEL_PAD && y - size < z.b + LABEL_PAD);
     }
 
     function setPath(path) {
@@ -199,11 +262,14 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
             ctx.stroke();
 
             if (hot && e.label && w > 700) {
-                ctx.globalAlpha = 0.95;
-                ctx.fillStyle = COLORS.hot;
+                const lx = (e.a.x + e.b.x) / 2, ly = (e.a.y + e.b.y) / 2 - 7;
                 ctx.font = "500 10.5px 'IBM Plex Mono', monospace";
                 ctx.textAlign = 'center';
-                ctx.fillText(e.label, (e.a.x + e.b.x) / 2, (e.a.y + e.b.y) / 2 - 7);
+                if (labelFits(e.label, lx, ly, 11)) {
+                    ctx.globalAlpha = 0.95;
+                    ctx.fillStyle = COLORS.hot;
+                    ctx.fillText(e.label, lx, ly);
+                }
             }
         });
 
@@ -250,13 +316,32 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
             ctx.fill();
 
             if (n.hub && w > 700) {
-                ctx.globalAlpha = hot ? 1 : 0.75;
-                ctx.fillStyle = hot ? COLORS.hot : COLORS.label;
                 ctx.font = "500 12px 'IBM Plex Sans', sans-serif";
                 ctx.textAlign = 'center';
-                ctx.fillText(n.name, n.x, n.y + n.r + 22);
+                const ly = n.y + n.r + 22;
+                if (labelFits(n.name, n.x, ly, 12)) {
+                    ctx.globalAlpha = hot ? 1 : 0.75;
+                    ctx.fillStyle = hot ? COLORS.hot : COLORS.label;
+                    ctx.fillText(n.name, n.x, ly);
+                }
             }
         });
+
+        // Fade whatever drifts behind the text, with soft edges: the shadow
+        // of a box drawn off screen lands, blurred, on the text column.
+        if (textZone) {
+            const off = 100000, grow = 10;
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.globalAlpha = 1;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.88)';
+            ctx.shadowBlur = 36;
+            ctx.shadowOffsetX = off;
+            ctx.fillStyle = '#000';
+            ctx.fillRect(textZone.l - grow - off, textZone.t - grow,
+                textZone.r - textZone.l + grow * 2, textZone.b - textZone.t + grow * 2);
+            ctx.restore();
+        }
 
         ctx.globalAlpha = 1;
     }
@@ -334,6 +419,14 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
         start();
     }
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    // The content's size changes as web fonts load and the panel switches
+    // examples, so measure again when it does.
+    if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => { measure(); if (!running) draw(); });
+        [TEXT_EL, PANEL_EL].forEach(el => el && ro.observe(el));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); if (!running) draw(); });
 
     resize();
     setPath(['Prefecture', 'Station', 'Observation']);

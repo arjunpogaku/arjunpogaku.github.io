@@ -9,7 +9,7 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Arjun Chakravarthi Pogaku — Researcher">
-    <meta property="og:description" content="Researcher in Pattern Mining, Knowledge Graphs & LLMs at the University of Aizu, Japan.">
+    <meta property="og:description" content="Researcher in knowledge graphs and grounded large language models at the University of Aizu, Japan.">
     <meta property="og:image" content="https://arjunpogaku.github.io/portrait.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arjunpogaku.github.io/">
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-    <link rel="stylesheet" href="style.css?v=378669a162">
+    <link rel="stylesheet" href="style.css?v=f57abab873">
 
     <script type="application/ld+json">
     {
@@ -73,7 +73,7 @@
 <div class="hero wrap">
     <div>
         <h1>Making large-scale data explain itself</h1>
-        <p class="positioning">Knowledge graphs, pattern mining, and language models that stay grounded in what is actually true &mdash; not just accurate, but answerable.</p>
+        <p class="positioning">Knowledge graphs and language models that stay grounded in what is actually true &mdash; not just accurate, but answerable.</p>
         <p class="affiliation"><strong>Ph.D. Candidate</strong>, University of Aizu, Japan</p>
         <ul class="profile-links">
             <li><a href="https://scholar.google.com/citations?user=VZJc8QoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
@@ -125,6 +125,7 @@
 </section>
 
 <div class="now">
+    <p><time datetime="2026-12">December 2026</time>&ldquo;A Nationwide Dataset of Hourly Air Quality Observations in Japan with Documented Quality Control&rdquo; accepted at <em>Scientific Data</em> (Nature Portfolio).</p>
     <p><time datetime="2026-10">October 2026</time>&ldquo;Auditing Execution Accuracy: Measurement Reliability in Text-to-Cypher Evaluation over 110 Million Observations&rdquo; accepted at IEEE BigData 2026, Phoenix, Arizona.</p>
     <p><time datetime="2026-09">September 2026</time>Presented &ldquo;Structured Domain Grounding for Natural-Language Querying of Japan&rsquo;s Large-Scale PM<sub>2.5</sub> Knowledge Graph&rdquo; at BDA 2026, BITS Pilani Goa. Proceedings forthcoming.</p>
 </div>
@@ -139,12 +140,12 @@
                 <dd>Turning raw spatiotemporal readings into explicit nodes and relationships, so an answer can be traced back to the data that produced it.</dd>
             </div>
             <div>
-                <dt>Pattern mining</dt>
-                <dd>Finding meaningful, uncertain, and time-dependent patterns in large real-world datasets, and the systems work that makes searching them at scale practical.</dd>
-            </div>
-            <div>
                 <dt>Grounded language models</dt>
                 <dd>Constraining LLMs with schemas and domain rules so they generate queries and workflows that actually run, instead of plausible guesses.</dd>
+            </div>
+            <div>
+                <dt>Benchmarks and evaluation</dt>
+                <dd>Building execution-validated Text-to-Cypher and Text-to-SQL benchmarks, and auditing how much of a reported score comes from the evaluation pipeline rather than the model.</dd>
             </div>
         </dl>
     </section>
@@ -239,7 +240,7 @@
     </section>
 
     <section class="band">
-        <h2>Knowledge graphs and benchmarks</h2>
+        <h2>Knowledge graphs, datasets and benchmarks</h2>
         <div class="resource">
             <img src="logos/aircypher.png" width="56" height="56" alt="" loading="lazy">
             <div>
@@ -248,6 +249,7 @@
                 <ul class="resource-list">
                     <li><a href="https://github.com/aircypher/jpm2kg" target="_blank" rel="noopener">JPM2KG &amp; AirCypher-150</a><span>PM<sub>2.5</sub> knowledge graph, 150-question benchmark &middot; BDA 2026 &middot; public</span></li>
                     <li><span class="resource-name">AirCypher-JP</span><span>4,000-question text-to-Cypher benchmark &middot; IEEE BigData 2026 &middot; release with the paper</span></li>
+                    <li><a href="research.html#japaq">JAPAQ</a><span>110M hourly observations, 1,806 stations, documented quality control &middot; <em>Scientific Data</em> 2026 &middot; release with the paper</span></li>
                 </ul>
             </div>
         </div>
@@ -279,8 +281,8 @@
         <div class="about">
             <img src="portrait.jpg" width="480" height="600" alt="Arjun Chakravarthi Pogaku at BDA 2026">
             <div>
-                <p>I am a researcher working at the intersection of pattern mining, knowledge graphs, and large language models. I was born in 1997 in Madanapalle, Andhra Pradesh, India.</p>
-                <p>I am pursuing my Ph.D. in the Graduate Department of Computer and Information Systems at the University of Aizu, Japan, under the supervision of Dr. Uday Kiran RAGE. My research centers on grounding LLMs in structured, verifiable knowledge. Alongside my own projects, I contribute to research led by colleagues on pattern mining at scale.</p>
+                <p>I am a researcher working at the intersection of knowledge graphs and large language models. I was born in 1997 in Madanapalle, Andhra Pradesh, India.</p>
+                <p>I am pursuing my Ph.D. in the Graduate Department of Computer and Information Systems at the University of Aizu, Japan, under the supervision of Dr. Uday Kiran RAGE. My research centers on grounding LLMs in structured, verifiable knowledge: building knowledge graphs over real measurement data, and benchmarks that show whether a model can be trusted to query them.</p>
                 <p>Before this, I worked on wireless communications and reconfigurable intelligent surfaces (RIS) at the WICOM Lab, Asia University, and served as an Assistant Professor in the Department of Electronics and Communication Engineering at the Madanapalle Institute of Technology and Science (MITS), India.</p>
             </div>
         </div>
@@ -328,7 +330,7 @@
     <section class="band band-last">
         <h2>Get in touch</h2>
         <div class="contact">
-            <p>If you are working on knowledge graphs, pattern mining, or grounding language models in real data, I would like to hear about it.</p>
+            <p>If you are working on knowledge graphs, natural-language querying, or grounding language models in real data, I would like to hear about it.</p>
             <div class="project-links">
                 <a class="primary" href="mailto:arjun.chakravarthip@gmail.com">Email me</a>
                 <a class="secondary" href="research.html">See the research</a>
@@ -346,7 +348,7 @@
     <span><a href="https://orcid.org/0000-0003-2680-6371" target="_blank" rel="noopener">ORCID 0000-0003-2680-6371</a></span>
 </footer>
 
-<script src="script.js?v=bbefdbcf97" defer></script>
+<script src="script.js?v=d9aa0d2651" defer></script>
 
 
 <!-- Cloudflare Web Analytics: cookieless, so no consent banner is required.
