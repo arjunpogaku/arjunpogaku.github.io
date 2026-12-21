@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /learn/
-Disallow: /private/
 
 Sitemap: https://arjunpogaku.github.io/sitemap.xml

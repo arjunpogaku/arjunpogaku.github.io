@@ -1,5 +1,2 @@
 .DS_Store
 __pycache__/
-
-# Plain-text tracker data: never commit. Only private/papers/data.bin (encrypted) is published.
-private-data/
