@@ -911,7 +911,8 @@ h2.section-title {
 
 .kg-hotspot:focus-visible { outline: none; }
 
-.work .kg-detail {
+.work .kg-detail,
+.chapter .kg-detail {
     margin: 18px 0 0;
     font-size: 0.94rem;
     color: var(--text-muted);
@@ -920,7 +921,249 @@ h2.section-title {
     border-left: 2px solid var(--border);
 }
 
+.chapter .kg-detail.filled,
 .work .kg-detail.filled { border-left-color: var(--accent); color: var(--text); }
+
+/* ===== Research page: told as one story ===== */
+.story-map { margin-top: 32px; }
+
+.story-map ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: relative;
+}
+
+/* the line that joins the steps, like an edge in a graph */
+.story-map ol::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 14px;
+    border-top: 2px solid var(--border);
+}
+
+.story-map a {
+    position: relative;
+    display: block;
+    padding-right: 14px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.sm-num {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    transition: background-color .15s, color .15s;
+}
+
+.story-map li:first-child .sm-num { border-color: var(--text-muted); color: var(--text-muted); }
+
+.story-map a:hover .sm-num { background: var(--accent); color: var(--btn-text); }
+.story-map li:first-child a:hover .sm-num { background: var(--text-muted); color: var(--bg); }
+
+.sm-name { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 1.02rem; line-height: 1.25; }
+.sm-q { display: block; font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
+.story-map a:hover .sm-name { color: var(--accent); }
+
+/* The chapters hang off one vertical spine. */
+.story { position: relative; margin-top: 64px; }
+
+.story::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 22px;
+    bottom: 0;
+    border-left: 2px solid var(--border);
+}
+
+.chapter {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 0 32px;
+    scroll-margin-top: 72px;
+}
+
+.chapter-mark {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--btn-text);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 6px var(--bg);
+}
+
+.chapter-prologue .chapter-mark { background: var(--surface); color: var(--text-muted); border: 2px solid var(--text-muted); }
+
+.chapter-body { min-width: 0; padding-bottom: 8px; }
+
+.chapter-kicker {
+    margin: 10px 0 6px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.chapter-prologue .chapter-kicker { color: var(--text-muted); }
+
+h2.chapter-title {
+    margin: 0 0 18px;
+    font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.chapter-body > p { max-width: var(--measure); margin: 0 0 16px; }
+
+.chapter-prologue .chapter-body > p { color: var(--text-muted); }
+
+.aside-note { font-size: 0.93rem; color: var(--text-muted); margin-top: 22px !important; }
+
+/* The paper behind a chapter, with its links. */
+.cite {
+    margin: 28px 0 0;
+    max-width: 760px;
+    padding: 18px 22px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+}
+
+.cite .work-status { margin-bottom: 10px; }
+
+.cite-title { margin: 0 0 6px; font-weight: 600; font-size: 1.02rem; line-height: 1.35; }
+.cite-title a { color: var(--text); }
+.cite-title a:hover { color: var(--accent); }
+
+.cite-meta { margin: 0 0 10px; font-size: 0.88rem; color: var(--text-muted); }
+.cite-meta strong { color: var(--text); font-weight: 600; }
+
+.cite-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; font-size: 0.9rem; font-weight: 600; }
+.cite-links a::after { content: " \2197"; font-weight: 400; }
+
+/* Wide screens: the paper sits beside the text it belongs to,
+   and figures use the full width. */
+@media (min-width: 961px) {
+    .chapter:not(.chapter-prologue) .chapter-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: 48px;
+    }
+    .chapter-body > * { grid-column: 1 / -1; }
+    .chapter:not(.chapter-prologue) .chapter-title + p,
+    .chapter:not(.chapter-prologue) .chapter-title + p + p { grid-column: 1; }
+    .chapter:not(.chapter-prologue) .cite { grid-column: 2; grid-row: 3 / span 2; align-self: start; margin: 4px 0 24px; }
+
+    .chapter .finding {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+    }
+    .chapter .finding .bars { margin: 0; }
+}
+
+/* A sentence that carries the reader from one chapter to the next. */
+.bridge {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 0 32px;
+    align-items: center;
+    margin: 40px 0;
+}
+
+.bridge::before {
+    content: "";
+    justify-self: center;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--text-muted);
+    position: relative;
+}
+
+.bridge span {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-style: italic;
+    color: var(--text-muted);
+    max-width: 52ch;
+}
+
+/* Closing: the three layers the chapters build. */
+.thread-end { margin-top: 24px; }
+
+.layers {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    counter-reset: layer;
+}
+
+.layers a {
+    display: block;
+    height: 100%;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.layers a:hover { border-color: var(--accent); }
+
+.layer-name { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; margin-bottom: 6px; color: var(--accent); }
+.layer-text { display: block; font-size: 0.92rem; color: var(--text-muted); }
+
+.thread-close { max-width: var(--measure); margin: 0; }
+
+@media (max-width: 760px) {
+    .story-map ol { grid-template-columns: 1fr; gap: 14px; }
+    .story-map ol::before { left: 14px; right: auto; top: 14px; bottom: 14px; border-top: 0; border-left: 2px solid var(--border); }
+    .story-map a { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 14px; }
+    .sm-num { grid-row: span 2; margin: 0; }
+
+    .story::before { left: 15px; }
+    .chapter, .bridge { grid-template-columns: 32px minmax(0, 1fr); gap: 0 16px; }
+    .chapter-mark { width: 32px; height: 32px; font-size: 0.95rem; top: 12px; }
+    .bridge span { font-size: 1rem; }
+    .cite { padding: 16px 16px 14px; }
+    .layers { grid-template-columns: 1fr; }
+}
 
 /* ===== Publications ===== */
 .pub-stats {

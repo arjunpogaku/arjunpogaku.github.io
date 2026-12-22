@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arjun Chakravarthi Pogaku — Research</title>
-    <meta name="description" content="Research by Arjun Chakravarthi Pogaku: knowledge graphs over large-scale measurement data, grounding language models in them, and benchmarks for natural-language querying; earlier work on reconfigurable intelligent surfaces.">
+    <meta name="description" content="The research of Arjun Chakravarthi Pogaku as one story: from explaining predictions with knowledge graphs, to grounding language models in them, to auditable data and benchmarks for natural-language querying.">
     <link rel="canonical" href="https://arjunpogaku.github.io/research.html">
 
     <meta property="og:title" content="Arjun Chakravarthi Pogaku — Research">
@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-    <link rel="stylesheet" href="style.css?v=378669a162">
+    <link rel="stylesheet" href="style.css?v=86c6c29d87">
 
     <script type="application/ld+json">
     {
@@ -49,209 +49,61 @@
 <section class="page-head">
     <h1>Research</h1>
     <p class="thesis">
-        A single question runs through my work: can a system tell you <em>why</em>, and not only what comes next?
-        Prediction alone leaves no trail back to the evidence. Building an explicit graph of relationships does &mdash;
-        and once that structure exists, a language model can be held to it.
-    </p>
-    <p class="intro-note">
-        The projects below are the work I led as first author. Co-authored work, including earlier wireless
-        communications research and colleagues&rsquo; pattern mining papers, is on the <a href="publications.html">publications page</a>.
+        One question runs through my work: when a system gives you an answer, can it also show you <em>why</em>,
+        and can you check it? Each project below began where the one before it ran out, so they read best in order.
     </p>
 
-    <nav class="thread-jump" aria-label="Research areas">
-        <a href="#grounding">Knowledge graphs and grounded querying</a>
-        <a href="#wireless">Reconfigurable intelligent surfaces</a>
+    <nav class="story-map" aria-label="The research story">
+        <ol>
+            <li><a href="#wireless"><span class="sm-num">0</span><span class="sm-name">Measuring systems</span><span class="sm-q">Wireless performance analysis</span></a></li>
+            <li><a href="#traffic"><span class="sm-num">1</span><span class="sm-name">Explanation</span><span class="sm-q">Prediction is not a reason</span></a></li>
+            <li><a href="#grounding"><span class="sm-num">2</span><span class="sm-name">Grounding</span><span class="sm-q">A query that runs is not an answer</span></a></li>
+            <li><a href="#japaq"><span class="sm-num">3</span><span class="sm-name">Data</span><span class="sm-q">Trust starts with the record</span></a></li>
+            <li><a href="#aircypher-jp"><span class="sm-num">4</span><span class="sm-name">Measurement</span><span class="sm-q">Who checks the checker?</span></a></li>
+        </ol>
     </nav>
 </section>
 
-<!-- ===== Thread 1 ===== -->
-<section class="thread" id="grounding">
-    <h2 class="section-title">Knowledge graphs and grounded querying</h2>
-    <p class="thread-lede">
-        A language model can write a query that runs perfectly and still answers the wrong question. My work builds
-        the missing half: explicit knowledge graphs over real measurement data, and a domain knowledge base that
-        constrains what the model is allowed to say.
-    </p>
+<div class="story">
 
-    <article class="work work-featured">
-        <div class="work-status">
-            <span class="status-chip">Accepted &middot; BDA 2026</span>
-            <span class="status-note">Presented at BITS Pilani Goa. Proceedings forthcoming.</span>
-        </div>
-
-        <h3>Structured Domain Grounding for Natural-Language Querying of Japan&rsquo;s Large-Scale PM<sub>2.5</sub> Knowledge Graph</h3>
-
-        <p class="work-authors"><strong>Arjun Chakravarthi Pogaku</strong>, Uday Kiran Rage, Padma Selvaraj, Naveen Kumar Pera</p>
-
+<!-- ===== Prologue ===== -->
+<section class="chapter chapter-prologue" id="wireless">
+    <div class="chapter-mark" aria-hidden="true">0</div>
+    <div class="chapter-body">
+        <p class="chapter-kicker">Before &middot; 2019&ndash;2023 &middot; WICOM Lab, Asia University</p>
+        <h2 class="chapter-title">Learning to measure a system honestly</h2>
         <p>
-            Japan&rsquo;s air-quality monitoring network produces measurements at a scale no analyst can read directly.
-            I built <strong>JPM2KG</strong>, a knowledge graph of more than 71 million observations across 1,116
-            monitoring stations, to ask whether a language model can be trusted to query that record in plain language.
+            I started in wireless communications, studying reconfigurable intelligent surfaces: surfaces that shape a
+            radio signal rather than merely relaying it. The work was performance analysis. I
+            <a href="https://doi.org/10.1109/access.2022.3149054" target="_blank" rel="noopener">surveyed how these surfaces behave when mounted on UAVs</a>,
+            and <a href="https://doi.org/10.1007/978-981-19-2004-2_52" target="_blank" rel="noopener">derived outage performance</a>
+            for systems that combine them with cognitive radio and non-orthogonal multiple access.
         </p>
-
         <p>
-            To answer it honestly rather than anecdotally, the paper introduces <strong>AirCypher-150</strong>, a
-            benchmark of 150 natural-language and Cypher query pairs validated by execution, and a
-            <strong>Domain Knowledge Base</strong> supplying canonical domain values, domain rules, query policies,
-            and worked examples on top of the bare graph schema. I evaluated six prompting configurations across four
-            open-source models and a fine-tuned Text2Cypher baseline.
+            The field changed, but the habit stayed: ask how a system behaves once realistic constraints are admitted,
+            and do not trust a number until you know how it was measured. That habit comes back at the end of this story.
         </p>
+    </div>
+</section>
 
-        <div class="stat-row">
-            <div class="stat">
-                <span class="stat-value">71M</span>
-                <span class="stat-label">observations in the graph</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">1,116</span>
-                <span class="stat-label">monitoring stations</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">150</span>
-                <span class="stat-label">execution-validated query pairs</span>
-            </div>
-        </div>
+<p class="bridge"><span>Then I moved to data, and to a different kind of question.</span></p>
 
-        <div class="finding">
-            <p class="finding-head">Schema alone is not grounding</p>
-            <p>
-                Prompting with the graph schema produced queries that almost all executed cleanly, yet were
-                semantically correct almost never &mdash; a pooled VM-F1 of <strong>0.001</strong>. Adding canonical
-                domain values and structured domain knowledge raised the same measure to <strong>0.416</strong>.
-                An executable query is not a correct answer, and the gap between those two things is where the
-                domain knowledge has to go.
-            </p>
-            <div class="bars" role="img" aria-label="Pooled VM-F1 on AirCypher-150: 0.001 with the schema only, 0.416 with structured domain knowledge.">
-                <div>
-                    <div class="bar-label"><span>Schema only</span><b>0.001</b></div>
-                    <div class="bar-track"><span class="bar-fill low" style="width:0.1%"></span></div>
-                </div>
-                <div>
-                    <div class="bar-label"><span>With domain knowledge</span><b>0.416</b></div>
-                    <div class="bar-track"><span class="bar-fill" style="width:41.6%"></span></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-links">
-            <a class="secondary" href="https://github.com/aircypher/jpm2kg" target="_blank" rel="noopener">View the code and data</a>
-        </div>
-    </article>
-
-    <article class="work work-featured" id="aircypher-jp">
-        <div class="work-status">
-            <span class="status-chip">Accepted &middot; IEEE BigData 2026</span>
-            <span class="status-note">Phoenix, Arizona. To appear.</span>
-        </div>
-
-        <h3>Auditing Execution Accuracy: Measurement Reliability in Text-to-Cypher Evaluation over 110 Million Observations</h3>
-
-        <p class="work-authors"><strong>Arjun Chakravarthi Pogaku</strong>, Uday Kiran Rage</p>
-
+<!-- ===== Chapter 1 ===== -->
+<section class="chapter" id="traffic">
+    <div class="chapter-mark" aria-hidden="true">1</div>
+    <div class="chapter-body">
+        <p class="chapter-kicker">Chapter 1 &middot; Road traffic</p>
+        <h2 class="chapter-title">A prediction is not a reason</h2>
         <p>
-            Text-to-Cypher papers usually report one number: how often the model&rsquo;s query returns the same result
-            as a reference query. This work asks how much of that number comes from the models and how much from the
-            evaluation pipeline itself &mdash; the reference queries, the prompt, how the query is pulled out of the
-            model&rsquo;s reply, and how two results are compared.
+            Much of the work on traffic congestion is about forecasting: given the past, which roads will be congested
+            next? A forecast can be useful and still not say why a road will be congested, or which readings it rests
+            on. It leaves no trail back to the evidence.
         </p>
-
         <p>
-            The paper introduces <strong>AirCypher-JP</strong>, a benchmark of 4,000 English questions paired with
-            Cypher over JAPAQ-KG, a knowledge graph of 110 million hourly air-quality observations from Japan. Twelve
-            language models under six prompt configurations are evaluated on the 799 test questions, and every one of
-            the 57,528 predictions is kept, so each reported number can be recomputed.
-        </p>
-
-        <div class="stat-row">
-            <div class="stat">
-                <span class="stat-value">4,000</span>
-                <span class="stat-label">question and query pairs</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">57,528</span>
-                <span class="stat-label">stored model predictions</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">8,794</span>
-                <span class="stat-label">human review judgements</span>
-            </div>
-        </div>
-
-        <div class="finding">
-            <p class="finding-head">The evaluator moves the score</p>
-            <p>
-                Many reference queries sort and keep the top rows without saying how to break ties. Making
-                <strong>480</strong> of them break ties explicitly changed <strong>256</strong> verdicts. Across 66
-                model-and-prompt combinations, <strong>51</strong> scored lower, 15 were unchanged and
-                none scored higher. A benchmark score is a measurement, and the measuring pipeline needs auditing as
-                much as the models do.
-            </p>
-            <div class="bars" role="img" aria-label="After the tie-break repair, 51 of 66 cells scored lower, 15 were unchanged and none scored higher.">
-                <div>
-                    <div class="bar-label"><span>Scored lower</span><b>51</b></div>
-                    <div class="bar-track"><span class="bar-fill" style="width:77.3%"></span></div>
-                </div>
-                <div>
-                    <div class="bar-label"><span>Unchanged</span><b>15</b></div>
-                    <div class="bar-track"><span class="bar-fill low" style="width:22.7%"></span></div>
-                </div>
-                <div>
-                    <div class="bar-label"><span>Scored higher</span><b>0</b></div>
-                    <div class="bar-track"><span class="bar-fill low" style="width:0.1%"></span></div>
-                </div>
-            </div>
-        </div>
-    </article>
-
-    <article class="work" id="japaq">
-        <div class="work-status">
-            <span class="status-chip">Accepted &middot; Scientific Data</span>
-            <span class="status-note">Nature Portfolio. To appear.</span>
-        </div>
-
-        <h3>A Nationwide Dataset of Hourly Air Quality Observations in Japan with Documented Quality Control</h3>
-
-        <p class="work-authors"><strong>Arjun Chakravarthi Pogaku</strong>, Uday Kiran Rage</p>
-
-        <p>
-            The knowledge graphs above are only as trustworthy as the measurements underneath them. This data descriptor
-            releases <strong>JAPAQ</strong>, the hourly record behind JAPAQ-KG: 110 million station-hours from 1,806
-            monitoring stations across Japan, 2018 to 2025, covering five pollutants. Every quality-control decision is
-            written to a log and can be reversed, so a user can see exactly what was changed and start again from the raw readings.
-        </p>
-
-        <div class="stat-row">
-            <div class="stat">
-                <span class="stat-value">110M</span>
-                <span class="stat-label">station-hours</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">1,806</span>
-                <span class="stat-label">monitoring stations</span>
-            </div>
-            <div class="stat">
-                <span class="stat-value">2018&ndash;2025</span>
-                <span class="stat-label">five pollutants, hourly</span>
-            </div>
-        </div>
-    </article>
-
-    <article class="work">
-        <div class="work-status">
-            <span class="status-chip published">Book chapter &middot; 2026</span>
-            <span class="status-note">Advances and Trends in Artificial Intelligence, Springer Nature Singapore.</span>
-        </div>
-
-        <h3>A Symbolic Knowledge Graph Framework for Spatiotemporal Traffic Congestion Analysis</h3>
-
-        <p class="work-authors"><strong>Arjun Chakravarthi Pogaku</strong>, Uday Kiran Rage, Vanitha Bandi</p>
-
-        <p>
-            The same approach applied to road networks, and the work the air-quality graph grew out of. Deterministic
-            rules turn high-frequency congestion readings into a graph of spatial, temporal, and congestion-level
-            relationships; a domain-constrained model then generates Cypher directly from a plain-language question.
-            Every answer traces back to the nodes and edges that produced it, rather than arriving as a prediction with
-            no account of itself.
+            My own work took a different direction: a <strong>knowledge graph</strong>. Deterministic rules convert
+            high-frequency congestion readings into road segments linked by spatial, temporal and congestion-level
+            relationships. A language model, constrained by a domain knowledge base, then turns a plain-language question
+            into a Cypher query over that graph. Every answer traces back to the nodes and edges that produced it.
         </p>
 
         <div class="kg-illustration-wrap">
@@ -365,39 +217,235 @@
             <p id="kgDetail" class="kg-detail">Select any highlighted part of the diagram to see what it does.</p>
         </div>
 
-        <div class="project-links">
-            <a class="primary" href="https://doi.org/10.1007/978-981-92-2885-0_3" target="_blank" rel="noopener">Read the paper</a>
-            <a class="secondary" href="https://github.com/arjunpogaku/traffic_kgs" target="_blank" rel="noopener">View the code</a>
-        </div>
-    </article>
+        <aside class="cite">
+            <div class="work-status">
+                <span class="status-chip published">Book chapter &middot; IEA/AIE 2026</span>
+            </div>
+            <p class="cite-title"><a href="https://doi.org/10.1007/978-981-92-2885-0_3" target="_blank" rel="noopener">A Symbolic Knowledge Graph Framework for Spatiotemporal Traffic Congestion Analysis with Domain-Assisted Large Language Models</a></p>
+            <p class="cite-meta"><strong>A. C. Pogaku</strong>, U. K. Rage, V. Bandi. Advances and Trends in Artificial Intelligence, Springer Nature, 2026.</p>
+            <p class="cite-links">
+                <a href="https://doi.org/10.1007/978-981-92-2885-0_3" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/arjunpogaku/traffic_kgs" target="_blank" rel="noopener">Code</a>
+            </p>
+        </aside>
+    </div>
 </section>
 
-<!-- ===== Thread 2 ===== -->
-<section class="thread" id="wireless">
-    <h2 class="section-title">Reconfigurable intelligent surfaces</h2>
-    <p class="thread-lede">
-        Earlier work at the WICOM Lab, Asia University, on reconfigurable intelligent surfaces &mdash; surfaces that
-        shape a wireless signal rather than merely relaying it. My first-authored contributions surveyed where the
-        field stood and analysed how these systems behave once realistic constraints are admitted.
-    </p>
+<p class="bridge"><span>Roads were a proving ground. The real test was a national record too large for anyone to read.</span></p>
 
-    <div class="work-grid">
-        <article class="work-compact">
-            <span class="status-chip published">Journal &middot; 2022</span>
-            <h3>UAV-Assisted RIS for Future Wireless Communications: A Survey on Optimization and Performance Analysis</h3>
-            <p>A survey of intelligent surfaces mounted on UAVs, mapping the optimization approaches and the performance questions the field had left open.</p>
-            <p class="work-venue">IEEE Access</p>
-        </article>
+<!-- ===== Chapter 2 ===== -->
+<section class="chapter" id="grounding">
+    <div class="chapter-mark" aria-hidden="true">2</div>
+    <div class="chapter-body">
+        <p class="chapter-kicker">Chapter 2 &middot; Japan&rsquo;s air quality</p>
+        <h2 class="chapter-title">A query that runs is not an answer</h2>
+        <p>
+            Japan&rsquo;s air-quality network reports from more than a thousand stations every hour. Our group had already
+            released a <a href="https://doi.org/10.1038/s41597-025-05195-2" target="_blank" rel="noopener">pattern-discovery dataset of PM<sub>2.5</sub> trends across Japan</a>.
+            From that record I built <strong>JPM2KG</strong>, a knowledge graph of more than 71 million observations,
+            and asked the obvious question: can a language model be trusted to query it in plain language?
+        </p>
+        <p>
+            To answer it with evidence rather than anecdotes, I built <strong>AirCypher-150</strong>, 150
+            natural-language questions paired with Cypher queries that were each checked by running them, and a
+            <strong>Domain Knowledge Base</strong> that adds canonical values, domain rules, query policies and worked
+            examples on top of the bare schema. I compared six prompting set-ups across four open-source models and a
+            fine-tuned Text2Cypher baseline.
+        </p>
 
-        <article class="work-compact">
-            <span class="status-chip published">Book chapter &middot; 2022</span>
-            <h3>Enabling Cognitive Radio in NOMA-Assisted Reconfigurable Intelligent Surfaces: Outage Performance Analysis</h3>
-            <p>Outage performance for a system combining cognitive radio, non-orthogonal multiple access, and an intelligent surface &mdash; what reliability looks like when all three interact.</p>
-            <p class="work-venue">Advances in Communication, Devices and Networking, Springer Nature Singapore</p>
-        </article>
+        <div class="stat-row">
+            <div class="stat"><span class="stat-value">71M</span><span class="stat-label">observations in the graph</span></div>
+            <div class="stat"><span class="stat-value">1,116</span><span class="stat-label">monitoring stations</span></div>
+            <div class="stat"><span class="stat-value">150</span><span class="stat-label">execution-validated query pairs</span></div>
+        </div>
+
+        <div class="finding">
+            <div class="finding-text">
+            <p class="finding-head">Schema alone is not grounding</p>
+            <p>
+                Given only the graph schema, models wrote queries that almost all ran cleanly, yet were almost never
+                right: a pooled VM-F1 of <strong>0.001</strong>. Adding canonical values and structured domain knowledge
+                raised the same measure to <strong>0.416</strong>. The gap between a query that runs and a query that
+                answers the question is exactly where domain knowledge has to go.
+            </p>
+            </div>
+            <div class="bars" role="img" aria-label="Pooled VM-F1 on AirCypher-150: 0.001 with the schema only, 0.416 with structured domain knowledge.">
+                <div>
+                    <div class="bar-label"><span>Schema only</span><b>0.001</b></div>
+                    <div class="bar-track"><span class="bar-fill low" style="width:0.1%"></span></div>
+                </div>
+                <div>
+                    <div class="bar-label"><span>With domain knowledge</span><b>0.416</b></div>
+                    <div class="bar-track"><span class="bar-fill" style="width:41.6%"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="aside-note">
+            The same principle, an LLM held to explicit domain knowledge, also drives
+            <a href="https://doi.org/10.1007/s41060-026-01237-z" target="_blank" rel="noopener">PAMI-GPT</a>, a colleague-led
+            project I contributed to.
+        </p>
+
+        <aside class="cite">
+            <div class="work-status">
+                <span class="status-chip">Accepted &middot; BDA 2026</span>
+                <span class="status-note">Presented at BITS Pilani Goa. Proceedings forthcoming.</span>
+            </div>
+            <p class="cite-title">Structured Domain Grounding for Natural-Language Querying of Japan&rsquo;s Large-Scale PM<sub>2.5</sub> Knowledge Graph</p>
+            <p class="cite-meta"><strong>A. C. Pogaku</strong>, U. K. Rage, P. Selvaraj, N. K. Pera. International Conference on Big Data Analytics (BDA), 2026.</p>
+            <p class="cite-links">
+                <a href="https://github.com/aircypher/jpm2kg" target="_blank" rel="noopener">Code</a>
+            </p>
+        </aside>
     </div>
+</section>
 
-    <p class="thread-more"><a href="publications.html">See all publications</a></p>
+<p class="bridge"><span>Grounding the model exposed the next weak point: the data underneath it.</span></p>
+
+<!-- ===== Chapter 3 ===== -->
+<section class="chapter" id="japaq">
+    <div class="chapter-mark" aria-hidden="true">3</div>
+    <div class="chapter-body">
+        <p class="chapter-kicker">Chapter 3 &middot; The record itself</p>
+        <h2 class="chapter-title">Trust starts with the record</h2>
+        <p>
+            A knowledge graph is only as trustworthy as the measurements it is built from, and raw monitoring data has
+            gaps, glitches and readings that need correcting. Silent cleaning would hide those choices. So I assembled
+            <strong>JAPAQ</strong>, a nationwide hourly record covering five pollutants, in which every quality-control
+            decision is written to a log and can be reversed. Anyone can see exactly what was changed, and start again
+            from the raw readings if they disagree.
+        </p>
+        <p>
+            JAPAQ is also the foundation of <strong>JAPAQ-KG</strong>, the larger graph the next chapter is built on.
+        </p>
+
+        <div class="stat-row">
+            <div class="stat"><span class="stat-value">110M</span><span class="stat-label">station-hours</span></div>
+            <div class="stat"><span class="stat-value">1,806</span><span class="stat-label">monitoring stations</span></div>
+            <div class="stat"><span class="stat-value">2018&ndash;2025</span><span class="stat-label">five pollutants, hourly</span></div>
+        </div>
+
+        <aside class="cite">
+            <div class="work-status">
+                <span class="status-chip">Accepted &middot; Scientific Data</span>
+                <span class="status-note">Nature Portfolio. To appear.</span>
+            </div>
+            <p class="cite-title">A Nationwide Dataset of Hourly Air Quality Observations in Japan with Documented Quality Control</p>
+            <p class="cite-meta"><strong>A. C. Pogaku</strong>, U. K. Rage. Scientific Data, 2026.</p>
+            <p class="cite-links">
+                <a href="https://doi.org/10.5281/zenodo.21458239" target="_blank" rel="noopener">Data</a>
+                <a href="https://github.com/aircypher/JAPAQ" target="_blank" rel="noopener">Code</a>
+            </p>
+        </aside>
+    </div>
+</section>
+
+<p class="bridge"><span>A larger, cleaner record allowed a far larger benchmark, and with it a harder question about the scores themselves.</span></p>
+
+<!-- ===== Chapter 4 ===== -->
+<section class="chapter" id="aircypher-jp">
+    <div class="chapter-mark" aria-hidden="true">4</div>
+    <div class="chapter-body">
+        <p class="chapter-kicker">Chapter 4 &middot; The benchmark</p>
+        <h2 class="chapter-title">Who checks the checker?</h2>
+        <p>
+            Text-to-Cypher papers usually report one number: how often the model&rsquo;s query returns the same result
+            as a reference query. But that number also depends on the evaluation pipeline: the reference queries, the
+            prompt, how the query is pulled out of the model&rsquo;s reply, and how two results are compared. How much
+            of a score comes from the model, and how much from the pipeline?
+        </p>
+        <p>
+            To find out, I built <strong>AirCypher-JP</strong>: 4,000 English questions paired with Cypher over
+            JAPAQ-KG&rsquo;s 110 million hourly observations. Twelve language models under six prompt set-ups were
+            evaluated on the 799 test questions, and every one of the 57,528 predictions is kept, so each reported
+            number can be recomputed.
+        </p>
+
+        <div class="stat-row">
+            <div class="stat"><span class="stat-value">4,000</span><span class="stat-label">question and query pairs</span></div>
+            <div class="stat"><span class="stat-value">57,528</span><span class="stat-label">stored model predictions</span></div>
+            <div class="stat"><span class="stat-value">8,794</span><span class="stat-label">human review judgements</span></div>
+        </div>
+
+        <div class="finding">
+            <div class="finding-text">
+            <p class="finding-head">The evaluator moves the score</p>
+            <p>
+                Many reference queries sort and keep the top rows without saying how to break ties. Making
+                <strong>480</strong> of them break ties explicitly changed <strong>256</strong> verdicts. Across 66
+                model-and-prompt combinations, <strong>51</strong> scored lower, 15 were unchanged and none scored
+                higher. A benchmark score is a measurement, and the measuring pipeline needs auditing as much as the
+                models do.
+            </p>
+            </div>
+            <div class="bars" role="img" aria-label="After the tie-break repair, 51 of 66 cells scored lower, 15 were unchanged and none scored higher.">
+                <div>
+                    <div class="bar-label"><span>Scored lower</span><b>51</b></div>
+                    <div class="bar-track"><span class="bar-fill" style="width:77.3%"></span></div>
+                </div>
+                <div>
+                    <div class="bar-label"><span>Unchanged</span><b>15</b></div>
+                    <div class="bar-track"><span class="bar-fill low" style="width:22.7%"></span></div>
+                </div>
+                <div>
+                    <div class="bar-label"><span>Scored higher</span><b>0</b></div>
+                    <div class="bar-track"><span class="bar-fill low" style="width:0.1%"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="cite">
+            <div class="work-status">
+                <span class="status-chip">Accepted &middot; IEEE BigData 2026</span>
+                <span class="status-note">Phoenix, Arizona. To appear.</span>
+            </div>
+            <p class="cite-title">Auditing Execution Accuracy: Measurement Reliability in Text-to-Cypher Evaluation over 110 Million Observations</p>
+            <p class="cite-meta"><strong>A. C. Pogaku</strong>, U. K. Rage. IEEE International Conference on Big Data (BigData), 2026.</p>
+            <p class="cite-links">
+                <a href="https://doi.org/10.5281/zenodo.22033779" target="_blank" rel="noopener">Data and artifact</a>
+                <a href="https://github.com/aircypher/AirCypher-JP" target="_blank" rel="noopener">Code</a>
+            </p>
+        </aside>
+    </div>
+</section>
+
+</div>
+
+<!-- ===== Epilogue ===== -->
+<section class="thread-end" id="thread">
+    <h2 class="section-title">What ties it together</h2>
+    <p class="thread-lede">
+        A trustworthy answer from a language model needs three things to hold at once. Chapters 2 to 4 each work on one of them.
+    </p>
+    <ol class="layers">
+        <li>
+            <a href="#japaq">
+                <span class="layer-name">Data you can trace</span>
+                <span class="layer-text">Every cleaning decision logged and reversible, so the record under the graph can be checked.</span>
+            </a>
+        </li>
+        <li>
+            <a href="#grounding">
+                <span class="layer-name">Models held to the domain</span>
+                <span class="layer-text">Explicit knowledge graphs and domain rules, so a query answers the question that was asked.</span>
+            </a>
+        </li>
+        <li>
+            <a href="#aircypher-jp">
+                <span class="layer-name">Scores you can recompute</span>
+                <span class="layer-text">Benchmarks whose evaluation is itself audited, with every prediction kept.</span>
+            </a>
+        </li>
+    </ol>
+    <p class="thread-close">
+        This is the subject of my Ph.D. at the University of Aizu with Prof. Uday Kiran Rage: grounding language models
+        in structured, verifiable knowledge for querying large-scale spatiotemporal data.
+    </p>
+    <div class="project-links">
+        <a class="primary" href="publications.html">All publications</a>
+        <a class="secondary" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </div>
 </section>
 
 </main>
@@ -408,7 +456,7 @@
     <span><a href="https://orcid.org/0000-0003-2680-6371" target="_blank" rel="noopener">ORCID 0000-0003-2680-6371</a></span>
 </footer>
 
-<script src="script.js?v=7858b025d7" defer></script>
+<script src="script.js?v=d9aa0d2651" defer></script>
 
 
 <!-- Cloudflare Web Analytics: cookieless, so no consent banner is required.
